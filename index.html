@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Cute Teacher ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Sacramento&display=swap');
+
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        /* Floating Hearts Animation Background */
+        .heart-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .heart-bg span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 77, 77, 0.2);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 50% 75%, 18% 100%, 0% 38%);
+        }
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Main Card Styling */
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 90%;
+            width: 380px;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 2px solid #ffcccc;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            color: #d6336c;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 77, 77, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #ff1a1a;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-no {
+            background-color: #555;
+        }
+
+        /* Page Transitions */
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease;
+            width: 100%;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .highlight {
+            color: #d6336c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Hearts -->
+    <div class="heart-bg" id="hearts"></div>
+
+    <div class="container">
+        
+        <!-- PAGE 1: Intro -->
+        <div id="page1" class="page active">
+            <h1>Suniye Ji...</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q5enp4dGF6NDJ5M3Q3eDhma3Z4OG5yZ3B5eGZ4eHl4eHl4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/LMuSfE0WEUZXbMWZf/giphy.gif" alt="Peek Cat">
+            <p>Ek minute... kya main aapse kuch keh sakta hoon?<br>Bahut zaruri baat hai.</p>
+            <button class="btn" onclick="nextPage('page2')">Haan Bolo 🙄</button>
+        </div>
+
+        <!-- PAGE 2: The Mood Sense -->
+        <div id="page2" class="page">
+            <h1>Naraz hain na?</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTA4ODc4N2I5YjI5YjI5YjI5YjI5YjI5YjI5YjI5YjI5YjI5YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Sad Cat">
+            <p>Mujhe pata hai aap mujhse gussa hain.<br>Aur aapka gussa hona banta bhi hai.</p>
+            <button class="btn" onclick="nextPage('page3')">Aage bolo...</button>
+        </div>
+
+        <!-- PAGE 3: The Confession -->
+        <div id="page3" class="page">
+            <h1>Meri Galti 😓</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzN5eHZ5bm15bXN5eHZ5bm15bXN5eHZ5bm15bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3ohs4mw8tWd8d0zIPm/giphy.gif" alt="Crying">
+            <p>Aapne mere liye itni mehnat se wo <span class="highlight">Timetable</span> banaya tha.</p>
+            <p>Aur maine bewakoofon ki tarah use follow nahi kiya.</p>
+            <button class="btn" onclick="nextPage('page4')">To kyu nahi kiya? 😤</button>
+        </div>
+
+        <!-- PAGE 4: The Reason -->
+        <div id="page4" class="page">
+            <h1>Sach Kahun?</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q5enp4dGF6NDJ5M3Q3eDhma3Z4OG5yZ3B5eGZ4eHl4eHl4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/qUIm5wu6LAAwmI2YxK/giphy.gif" alt="Lazy">
+            <p>Main thoda aalsi (lazy) ho gaya tha. Mujhe pata hai aap mere bhale ke liye hi keh rahi thi.</p>
+            <p>Maine aapki efforts ki value nahi ki, I am really sorry for that. 😔</p>
+            <button class="btn" onclick="nextPage('page5')">Huh! 😏</button>
+        </div>
+
+        <!-- PAGE 5: Appreciation -->
+        <div id="page5" class="page">
+            <h1>Aap Best Hain ❤️</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q5enp4dGF6NDJ5M3Q3eDhma3Z4OG5yZ3B5eGZ4eHl4eHl4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4pTfx2qLSznacBZ6/giphy.gif" alt="Heart">
+            <p>Sach mein, koi aur hota toh kab ka chhod deta, par aapne mere future ke liye timetable banaya.</p>
+            <p>Aap jaisa khayal rakhne wala mujhe duniya mein koi nahi mil sakta.</p>
+            <button class="btn" onclick="nextPage('page6')">Maska mat lagao 😒</button>
+        </div>
+
+        <!-- PAGE 6: The Question -->
+        <div id="page6" class="page">
+            <h1>Maaf kar do na? 🥺</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q5enp4dGF6NDJ5M3Q3eDhma3Z4OG5yZ3B5eGZ4eHl4eHl4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/11HP263apF3Kww/giphy.gif" alt="Puppy Eyes">
+            <p>Kya aap apne is Nadaan Bachhe ko ek aakhri mauka dengi?</p>
+            <div class="btn-group">
+                <button class="btn" onclick="nextPage('page7')">Theek hai 🥰</button>
+                <button class="btn btn-no" onclick="nextPage('page_angry')">Bilkul Nahi 😡</button>
+            </div>
+        </div>
+
+        <!-- PAGE: ANGRY (Hidden Branch) -->
+        <div id="page_angry" class="page">
+            <h1>Haww! Aisa karogi? 💔</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q5enp4dGF6NDJ5M3Q3eDhma3Z4OG5yZ3B5eGZ4eHl4eHl4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HteV6g0Q9V840/giphy.gif" alt="Shocked">
+            <p>Itna gussa sehat ke liye achha nahi hota Madam ji!</p>
+            <p>Chalo wapas jao aur 'Yes' dabao!</p>
+            <button class="btn" onclick="nextPage('page6')">Try Again 🔄</button>
+        </div>
+
+        <!-- PAGE 7: The Promise -->
+        <div id="page7" class="page">
+            <h1>Pakka Promise 🤞</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q5enp4dGF6NDJ5M3Q3eDhma3Z4OG5yZ3B5eGZ4eHl4eHl4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/1hANm3s0T70S3j7S/giphy.gif" alt="Working Hard">
+            <p>Abse main puri koshish karunga timetable follow karne ki.</p>
+            <p>Agar follow nahi kiya toh aap mujhe jo saza dena chaho, de dena. (Par thodi pyaar wali saza dena 😉)</p>
+            <button class="btn" onclick="nextPage('page8')">Done Deal 🤝</button>
+        </div>
+
+        <!-- PAGE 8: Final -->
+        <div id="page8" class="page">
+            <h1>I Love You ❤️</h1>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q5enp4dGF6NDJ5M3Q3eDhma3Z4OG5yZ3B5eGZ4eHl4eHl4eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26BRv0ThflsHCqDrG/giphy.gif" alt="Love">
+            <p>Thank you meri life mein hone ke liye. Aapka gussa bhi sar aankhon par.</p>
+            <p>Ab ek smile de dijiye please! 😊</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Setup background hearts
+        const heartContainer = document.getElementById('hearts');
+        for (let i = 0; i < 15; i++) {
+            let span = document.createElement('span');
+            span.style.left = Math.random() * 100 + '%';
+            span.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            span.style.animationDelay = (Math.random() * 5) + 's';
+            heartContainer.appendChild(span);
+        }
+
+        function nextPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            selectedPage.classList.add('active');
+        }
+    </script>
+</body>
+</html>
